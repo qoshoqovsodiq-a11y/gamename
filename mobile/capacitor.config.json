@@ -1,0 +1,13 @@
+{
+  "appId": "com.sferakuch.game",
+  "appName": "Sfera Kuch",
+  "webDir": "../dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#0E1014",
+    "allowMixedContent": false
+  }
+}

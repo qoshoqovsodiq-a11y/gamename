@@ -1,0 +1,17 @@
+{
+  "name": "sfera-kuch-mobile",
+  "version": "1.0.0",
+  "description": "Sfera Kuch — Android (.apk) offline mobile application (Capacitor)",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "open:android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

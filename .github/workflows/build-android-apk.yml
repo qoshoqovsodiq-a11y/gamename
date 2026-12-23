@@ -1,0 +1,62 @@
+name: Build Android APK (Sfera Kuch)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21 (for Capacitor 7 Android build)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install web dependencies and build dist
+        run: |
+          npm install
+          npm run build
+
+      - name: Install Capacitor mobile dependencies and sync Android
+        working-directory: mobile
+        run: |
+          npm install
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build signed offline Android APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare release APK file
+        run: |
+          mkdir -p mobile/release
+          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk mobile/release/Sfera-Kuch-Offline.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sfera-Kuch-Android-APK
+          path: mobile/release/Sfera-Kuch-Offline.apk
+          if-no-files-found: error
+          retention-days: 30

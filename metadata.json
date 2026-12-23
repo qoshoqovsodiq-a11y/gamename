@@ -1,0 +1,6 @@
+{
+  "name": "Sfera Kuch",
+  "description": "Telefonga o'rnatiladigan (PWA) tezkor sfera bosish o'yini: 1 dan 2, 10 va cheksiz kuchaytirish, avto-yordamchilar, kombo, yutuqlar va qayta tug'ilish.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
